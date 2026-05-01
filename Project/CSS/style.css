@@ -1,0 +1,241 @@
+:root{
+    --header-bg:#232946;
+    --header-color:white;
+    --button-hover-color:#94D8CF;
+    --container-one-bg:#70B8D1;
+    --container-two-bg:#837BB7;
+    --container-three-bg:#DF8D85;
+    --container-four-bg:#D6AD86;
+    --container-five-bg:#839BD2;
+    --container-six-bg:#7DB098;
+    --a-hover-first-shade:#2B3355;
+    --a-hover-second-shade:#4C4E6C;
+}
+*{
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+body{
+    margin: 0%;
+    padding: 0%;
+}
+/*header*/
+/*nav*/
+header{
+    background-color: var(--header-bg);
+    color: white;
+    padding: 10px 40px;
+    width: 100%;
+    height: 80vh;
+}
+header nav .container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header nav .container .logo span:first-child{
+    background-color: var(--header-color);
+    color: var(--header-bg);
+}
+header nav .container .logo span,
+header nav .container .menu {
+    letter-spacing: 5px;
+    padding: 2px 4px;
+    text-transform: uppercase;
+    font-size: 13px;
+    font-weight: bold;
+}
+header nav .container .menu{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+}
+/*container*/
+header .container:nth-child(2){
+    height: 85%;
+    margin-bottom: 0;
+    padding: 130px 0 0;
+    width: 80%;
+    margin: auto;
+} 
+header .container:nth-child(2) h1{
+    font-size: 55px;
+    width: 70%;
+}
+header .container .text{
+    display: grid;
+    grid-template-columns: 70% 30%;
+    grid-template-rows:70px ;
+    margin-top: 40px;
+    width: 75%;
+}
+header .container:nth-child(2) .text p{
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bolder;
+    line-height: 23px;
+}
+header .container:nth-child(2) .btn{
+    display: flex;
+    align-items: center;
+}
+header .container:nth-child(2) button{
+    background-color: transparent;
+    border: 2px var(--header-color) solid;
+    color: var(--header-color);
+    height: 75%;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 10px;
+    width: 100%;
+}
+header .container:nth-child(2) button:hover ,
+header nav .container .menu:hover{
+    color: var(--button-hover-color);
+    border-color: var(--button-hover-color);
+    transition: 100ms linear;
+    cursor: pointer;
+}
+
+main .grid-container{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-template-rows: 1fr 1fr 1fr;
+}
+main .grid-container .container{
+    padding: 150px 70px;
+    position: relative; /* This is crucial */
+    z-index: 1;         /* Ensures text stays on top */
+    overflow: hidden;   /* Keeps the gradient inside the box */
+}
+main .grid-container .container::before {
+    content: "";
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    
+    /* Your two-color gradient */
+    background: linear-gradient(to top, var(--a-hover-first-shade), var(--a-hover-second-shade));
+    
+    opacity: 0;                   /* Start invisible */
+    transition: opacity 0.5s ease; /* Here is your smooth transition! */
+    z-index: -1;                  /* Move it behind the text */
+}
+main .grid-container .container:hover::before {
+    opacity: 1;
+}
+main .grid-container .container .text{
+    width: 500px;
+}
+main .grid-container .container p{
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+main .grid-container .container h2{
+    font-size: 40px;
+    border-bottom: white 2px solid;
+    font-weight: lighter;
+    padding-bottom: 25px;
+    width: 55%;
+}
+main .grid-container .container a{
+    color: white;
+    text-decoration: none;
+}
+
+main .grid-container .one{
+    grid-column: 1;
+    grid-row: 1;
+    background-color: var(--container-one-bg);
+}
+main .grid-container .two{
+    grid-column: 2/4 ;
+    grid-row: 1;
+    background-color: var(--container-two-bg);
+}
+main .grid-container .three{
+    grid-column: 1/3 ;
+    grid-row: 2;
+    background-color: var(--container-three-bg);
+}
+main .grid-container .four{
+    grid-column: 3;
+    grid-row: 2;
+    background-color: var(--container-four-bg);
+}
+main .grid-container .five{
+    grid-column: 1/2;
+    grid-row: 3;
+    background-color: var(--container-five-bg);
+}
+main .grid-container .six{
+    grid-column: 2/4;
+    grid-row: 3;
+    background-color: var(--container-six-bg);
+}
+
+/*JS*/
+/*cartona Menu*/
+.cartona li{
+    padding:20px 0;
+}
+.cartona li:nth-child(1),
+.cartona li:nth-child(2),
+.cartona li:nth-child(3){
+    border-bottom:rgba(255, 255, 255, 0.208) 1px solid;
+}
+.cartona button{
+    padding: 15px;
+    text-transform: uppercase;
+    width: 100%;
+    cursor: pointer;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+.cartona button:first-of-type{
+    background-color: transparent;
+    color: var(--header-color);
+    border: 1px solid var(--header-color);
+}
+.cartona button.special {
+    background-color: var(--header-color);
+}
+.cartona button:not(.special):hover{
+    border-color: var(--button-hover-color);
+}
+.cartona button:not(.special):hover a{
+    color: var(--button-hover-color);
+}
+.cartona button.special:hover{
+    background-color: var(--button-hover-color);
+    border: var(--button-hover-color);    
+}
+.cartona li:hover{
+    color: var(--button-hover-color);
+}
+.cartona a{
+    text-decoration: none;
+    color: white;
+}
+.cartona .special a{
+    color: var(--header-bg);
+}
+.cartona #exitIcon:hover{
+    color: var(--button-hover-color);
+}
+.cartona #exitIcon {
+    color: white;
+}
+
+
+.test{
+    
+}
